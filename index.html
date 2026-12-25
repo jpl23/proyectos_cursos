@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171916">
+  <meta name="description" content="ALTIPLANO — Revista editorial de cultura, territorio y memoria de Bolivia. Crónicas de La Paz, Uyuni, Potosí, Sucre, Tiwanaku y el Lago Titicaca.">
+  <title>ALTIPLANO · Revista de cultura, territorio y memoria | Bolivia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       ALTIPLANO · Sistema de diseño editorial
+       Paleta inspirada en el barro cochala, el papel y la piedra andina
+       ============================================================ */
+    :root {
+      --paper: #F6F2EA;
+      --paper-2: #EDE5D7;
+      --paper-3: #E3D8C5;
+      --ink: #171916;
+      --ink-soft: #2A2D28;
+      --muted: #67655E;
+      --line: rgba(23, 25, 22, .14);
+      --line-strong: rgba(23, 25, 22, .28);
+      --terracotta: #A93A2B;
+      --terracotta-dark: #842B1F;
+      --ochre: #C2933E;
+      --andean-blue: #244E66;
+      --night: #131819;
+      --night-soft: #1D2425;
+
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --body-serif: 'Source Serif 4', Georgia, serif;
+      --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --wrap: 1320px;
+      --gutter: clamp(1.15rem, 4vw, 3.5rem);
+      --header-h: 92px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.no-scroll { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--terracotta); color: #fff; }
+    :focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed; top: -100px; left: 1rem; z-index: 999;
+      background: var(--ink); color: #fff; padding: .75rem 1.2rem; font-size: .85rem;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .wrap { width: min(100% - var(--gutter) * 2, var(--wrap)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .7rem;
+      font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    .eyebrow--light { color: var(--ochre); }
+    .serif { font-family: var(--serif); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* Barra de progreso de lectura */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: var(--terracotta); z-index: 200; transition: width .08s linear;
+    }
+
+    /* ============================================================
+       Barra superior y cabecera
+       ============================================================ */
+    .topbar {
+      background: var(--ink); color: rgba(246, 242, 234, .78);
+      font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .topbar__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 36px; flex-wrap: wrap;
+    }
+    .topbar__item { display: inline-flex; align-items: center; gap: .45rem; }
+    .topbar__dot { width: 5px; height: 5px; background: var(--ochre); transform: rotate(45deg); }
+    .topbar__clock { font-variant-numeric: tabular-nums; color: var(--ochre); }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(246, 242, 234, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow .4s var(--ease), background .4s var(--ease);
+    }
+    .site-header.is-scrolled { box-shadow: 0 10px 30px rgba(23, 25, 22, .07); }
+    .header__inner {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      gap: 1.5rem; min-height: var(--header-h);
+      transition: min-height .35s var(--ease);
+    }
+    .site-header.is-scrolled .header__inner { min-height: 68px; }
+    .header__left { display: flex; align-items: center; gap: 1rem; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      background: transparent; border: 1px solid transparent; color: var(--ink);
+      padding: .55rem; border-radius: 2px; transition: color .25s, border-color .25s;
+    }
+    .icon-btn:hover { color: var(--terracotta); }
+    .icon-btn svg { width: 19px; height: 19px; }
+    .header__date {
+      font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    }
+
+    .brand { text-align: center; display: flex; flex-direction: column; align-items: center; gap: .15rem; }
+    .brand__mark { width: 22px; height: 22px; color: var(--terracotta); }
+    .brand__name {
+      font-family: var(--serif); font-size: clamp(2rem, 3.4vw, 2.9rem);
+      font-weight: 600; letter-spacing: .22em; line-height: .9;
+      text-indent: .22em; transition: font-size .35s var(--ease);
+    }
+    .site-header.is-scrolled .brand__name { font-size: clamp(1.5rem, 2.3vw, 1.95rem); }
+    .site-header.is-scrolled .brand__mark { width: 16px; height: 16px; }
+    .brand__tag {
+      font-size: .58rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted);
+      transition: opacity .3s;
+    }
+    .site-header.is-scrolled .brand__tag { opacity: 0; height: 0; overflow: hidden; }
+
+    .header__right { display: flex; align-items: center; justify-content: flex-end; gap: .4rem; }
+    .nav { display: flex; align-items: center; gap: clamp(.9rem, 1.8vw, 1.8rem); }
+    .nav a {
+      font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      position: relative; padding: .4rem 0; transition: color .25s;
+    }
+    .nav a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
+      background: var(--terracotta); transition: width .3s var(--ease);
+    }
+    .nav a:hover, .nav a.active { color: var(--terracotta); }
+    .nav a:hover::after, .nav a.active::after { width: 100%; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .65rem;
+      font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      padding: .85rem 1.35rem; border: 1px solid var(--ink); background: transparent;
+      color: var(--ink); border-radius: 1px; transition: all .3s var(--ease);
+    }
+    .btn:hover { background: var(--ink); color: var(--paper); }
+    .btn--solid { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+    .btn--solid:hover { background: var(--terracotta-dark); border-color: var(--terracotta-dark); color: #fff; }
+    .btn--light { border-color: rgba(246, 242, 234, .6); color: #fff; }
+    .btn--light:hover { background: #fff; color: var(--ink); border-color: #fff; }
+    .btn svg { width: 15px; height: 15px; }
+
+    .menu-toggle { display: none; }
+
+    /* Menú móvil */
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 150; background: var(--ink); color: var(--paper);
+      padding: 5.5rem var(--gutter) 2rem; transform: translateX(100%);
+      transition: transform .45s var(--ease); display: flex; flex-direction: column;
+      overflow-y: auto;
+    }
+    .mobile-menu.is-open { transform: translateX(0); }
+    .mobile-menu__close {
+      position: absolute; top: 1.2rem; right: var(--gutter);
+      background: none; border: 0; color: var(--paper); padding: .6rem;
+    }
+    .mobile-menu__close svg { width: 26px; height: 26px; }
+    .mobile-menu a {
+      font-family: var(--serif); font-size: clamp(2.2rem, 8vw, 3.4rem); font-weight: 500;
+      padding: .55rem 0; border-bottom: 1px solid rgba(246, 242, 234, .14);
+      transition: color .25s, padding-left .3s var(--ease);
+    }
+    .mobile-menu a:hover { color: var(--ochre); padding-left: .6rem; }
+    .mobile-menu__foot { margin-top: auto; padding-top: 2.5rem; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(246, 242, 234, .55); }
+
+    /* ============================================================
+       Portada / Carrusel hero
+       ============================================================ */
+    .hero {
+      position: relative; min-height: min(88vh, 820px); height: 760px;
+      background: var(--night); color: #fff; overflow: hidden;
+    }
+    .hero__slide {
+      position: absolute; inset: 0; opacity: 0; visibility: hidden;
+      transition: opacity 1s var(--ease), visibility 1s;
+    }
+    .hero__slide.is-active { opacity: 1; visibility: visible; }
+    .hero__img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.06); transition: transform 7s linear;
+    }
+    .hero__slide.is-active .hero__img { transform: scale(1); }
+    .hero__shade {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(11, 15, 16, .86) 0%, rgba(11, 15, 16, .58) 48%, rgba(11, 15, 16, .14) 100%),
+                  linear-gradient(0deg, rgba(11, 15, 16, .78) 0%, transparent 38%, rgba(11, 15, 16, .3) 100%);
+    }
+    .hero__content {
+      position: relative; z-index: 2; height: 100%;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding-bottom: clamp(5.5rem, 10vh, 8rem);
+    }
+    .hero__text { max-width: 780px; }
+    .hero__kicker {
+      display: inline-flex; align-items: center; gap: .8rem;
+      font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--ochre); margin-bottom: 1.25rem;
+    }
+    .hero__kicker::before { content: ""; width: 30px; height: 1px; background: var(--ochre); }
+    .hero__title {
+      font-family: var(--serif); font-weight: 500;
+      font-size: clamp(3.1rem, 6.4vw, 6rem); line-height: .95; letter-spacing: -.015em;
+      margin: 0 0 1.35rem; text-wrap: balance;
+    }
+    .hero__title em { font-style: italic; color: #F1D7A8; }
+    .hero__dek {
+      font-family: var(--body-serif); font-size: clamp(1rem, 1.35vw, 1.22rem);
+      line-height: 1.65; color: rgba(246, 242, 234, .88); max-width: 610px; margin: 0 0 1.8rem;
+    }
+    .hero__meta {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(246, 242, 234, .68); margin-bottom: 2rem;
+    }
+    .hero__meta span::after { content: "·"; margin-left: 1rem; opacity: .5; }
+    .hero__meta span:last-child::after { content: none; }
+    .hero__actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+    .hero__controls {
+      position: absolute; z-index: 3; right: var(--gutter); bottom: clamp(2rem, 5vh, 3.5rem);
+      display: flex; align-items: center; gap: 1.2rem;
+    }
+    .hero__counter {
+      font-family: var(--serif); font-size: 1.05rem; letter-spacing: .12em;
+      font-variant-numeric: tabular-nums; color: rgba(246, 242, 234, .85);
+    }
+    .hero__counter strong { color: var(--ochre); font-weight: 600; }
+    .hero__arrows { display: flex; gap: .5rem; }
+    .hero__arrow {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      background: rgba(246, 242, 234, .08); border: 1px solid rgba(246, 242, 234, .35);
+      color: #fff; border-radius: 50%; transition: all .25s;
+    }
+    .hero__arrow:hover { background: var(--terracotta); border-color: var(--terracotta); }
+    .hero__arrow svg { width: 17px; height: 17px; }
+    .hero__dots { position: absolute; z-index: 3; left: var(--gutter); bottom: 1.65rem; display: flex; gap: .5rem; }
+    .hero__dot {
+      width: 34px; height: 3px; border: 0; padding: 0; background: rgba(246, 242, 234, .3);
+      transition: background .3s, width .3s;
+    }
+    .hero__dot.is-active { background: var(--ochre); width: 56px; }
+    .hero__credit {
+      position: absolute; z-index: 3; right: var(--gutter); top: 1.4rem;
+      font-size: .62rem; letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(246, 242, 234, .6);
+    }
+
+    /* ============================================================
+       Banda de manifiesto con motivo textil
+       ============================================================ */
+    .motif-strip { height: 16px; width: 100%; display: block; background: var(--paper); }
+    .manifesto { padding: clamp(4rem, 8vw, 7rem) 0; background: var(--paper); }
+    .manifesto__grid {
+      display: grid; grid-template-columns: 1fr 2.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start;
+    }
+    .manifesto__label { padding-top: .7rem; }
+    .manifesto__quote {
+      font-family: var(--serif); font-size: clamp(1.9rem, 3.5vw, 3.25rem);
+      font-weight: 500; line-height: 1.18; margin: 0 0 1.6rem; letter-spacing: -.01em;
+    }
+    .manifesto__quote em { color: var(--terracotta); font-style: italic; }
+    .manifesto__text {
+      font-family: var(--body-serif); font-size: 1.03rem; line-height: 1.8;
+      color: var(--ink-soft); max-width: 66ch; margin: 0;
+    }
+    .manifesto__signature {
+      margin-top: 1.75rem; display: flex; align-items: center; gap: .9rem;
+      font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    }
+    .manifesto__signature::before { content: ""; width: 36px; height: 1px; background: var(--terracotta); }
+
+    /* ============================================================
+       Secciones generales
+       ============================================================ */
+    .section { padding: clamp(4rem, 7vw, 6.5rem) 0; }
+    .section--alt { background: var(--paper-2); }
+    .section__head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 4vw, 3rem);
+      padding-bottom: 1.4rem; border-bottom: 1px solid var(--line-strong);
+    }
+    .section__title {
+      font-family: var(--serif); font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 500; line-height: 1; margin: .7rem 0 0; letter-spacing: -.015em;
+    }
+    .section__sub {
+      font-family: var(--body-serif); font-size: .98rem; color: var(--muted);
+      max-width: 42ch; line-height: 1.6; margin: 0;
+    }
+    .section__link {
+      font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: .55rem; color: var(--terracotta);
+      border-bottom: 1px solid currentColor; padding-bottom: .25rem; transition: gap .25s;
+    }
+    .section__link:hover { gap: .95rem; }
+
+    /* Revelado al hacer scroll */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ============================================================
+       Cuadrícula editorial de historias
+       ============================================================ */
+    .filters {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 2.2rem;
+    }
+    .filters__list { display: flex; gap: .45rem; flex-wrap: wrap; }
+    .filter-btn {
+      background: transparent; border: 1px solid var(--line-strong); color: var(--ink);
+      padding: .55rem 1.05rem; font-size: .68rem; font-weight: 700;
+      letter-spacing: .13em; text-transform: uppercase; border-radius: 1px;
+      transition: all .25s;
+    }
+    .filter-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .filter-btn.is-active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .filters__count { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+    .story-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
+    .story {
+      grid-column: span 4; display: flex; flex-direction: column; cursor: pointer;
+      transition: opacity .35s, transform .35s var(--ease);
+    }
+    .story.is-hidden { display: none; }
+    .story--lead { grid-column: span 8; }
+    .story--wide { grid-column: span 6; }
+    .story__media {
+      position: relative; overflow: hidden; background: var(--paper-3);
+      aspect-ratio: 4 / 3; margin-bottom: 1.15rem;
+    }
+    .story--lead .story__media { aspect-ratio: 16 / 9; }
+    .story__media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .8s var(--ease), filter .5s;
+    }
+    .story:hover .story__media img { transform: scale(1.045); }
+    .story__badge {
+      position: absolute; top: 1rem; left: 1rem; z-index: 2;
+      background: var(--paper); color: var(--ink);
+      font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      padding: .42rem .7rem;
+    }
+    .story__cat {
+      font-size: .67rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--terracotta); margin-bottom: .6rem; display: block;
+    }
+    .story__title {
+      font-family: var(--serif); font-size: clamp(1.65rem, 2.3vw, 2.3rem);
+      font-weight: 600; line-height: 1.08; margin: 0 0 .7rem; letter-spacing: -.01em;
+      transition: color .25s;
+    }
+    .story--lead .story__title { font-size: clamp(2.1rem, 3.4vw, 3.3rem); }
+    .story:hover .story__title { color: var(--terracotta); }
+    .story__excerpt {
+      font-family: var(--body-serif); font-size: .96rem; line-height: 1.65;
+      color: var(--muted); margin: 0 0 1rem;
+    }
+    .story__foot {
+      margin-top: auto; padding-top: .9rem; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    }
+    .story__read { color: var(--ink); font-weight: 700; display: inline-flex; align-items: center; gap: .4rem; }
+    .story:hover .story__read { color: var(--terracotta); }
+    .story__read svg { width: 14px; height: 14px; transition: transform .25s; }
+    .story:hover .story__read svg { transform: translateX(4px); }
+
+    /* ============================================================
+       Galería / Cuaderno de campo + lightbox
+       ============================================================ */
+    .gallery-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .gallery-hint { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .gallery {
+      display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-bottom: 1rem; scrollbar-width: thin; scrollbar-color: var(--terracotta) var(--paper-2);
+    }
+    .gallery__item {
+      flex: 0 0 clamp(240px, 30vw, 380px); scroll-snap-align: start;
+      background: none; border: 0; padding: 0; text-align: left; color: inherit;
+    }
+    .gallery__frame { position: relative; overflow: hidden; aspect-ratio: 3 / 4; background: var(--paper-3); }
+    .gallery__frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+    .gallery__item:hover .gallery__frame img { transform: scale(1.05); }
+    .gallery__zoom {
+      position: absolute; right: .8rem; bottom: .8rem; width: 34px; height: 34px;
+      display: grid; place-items: center; background: rgba(246, 242, 234, .9); color: var(--ink);
+      opacity: 0; transform: translateY(6px); transition: all .3s;
+    }
+    .gallery__item:hover .gallery__zoom { opacity: 1; transform: none; }
+    .gallery__caption { padding: .8rem 0 0; display: flex; justify-content: space-between; gap: .8rem; }
+    .gallery__place { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .gallery__num { font-family: var(--serif); font-size: .95rem; color: var(--muted); }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 300; background: rgba(10, 13, 14, .96);
+      display: none; align-items: center; justify-content: center; padding: clamp(1rem, 4vw, 3rem);
+      color: #fff;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox__inner { width: min(100%, 1100px); display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    .lightbox__stage { position: relative; width: 100%; display: grid; place-items: center; min-height: 240px; }
+    .lightbox__stage img { max-height: 74vh; max-width: 100%; object-fit: contain; }
+    .lightbox__caption {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      width: 100%; font-family: var(--body-serif); font-size: .95rem; color: rgba(246, 242, 234, .8);
+    }
+    .lightbox__count { font-family: var(--sans); font-size: .72rem; letter-spacing: .14em; color: var(--ochre); }
+    .lightbox__close, .lightbox__nav {
+      position: fixed; background: rgba(246, 242, 234, .08); border: 1px solid rgba(246, 242, 234, .28);
+      color: #fff; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+      transition: background .25s;
+    }
+    .lightbox__close:hover, .lightbox__nav:hover { background: var(--terracotta); }
+    .lightbox__close { top: 1.4rem; right: 1.4rem; }
+    .lightbox__nav--prev { left: 1.4rem; top: 50%; transform: translateY(-50%); }
+    .lightbox__nav--next { right: 1.4rem; top: 50%; transform: translateY(-50%); }
+    .lightbox__close svg, .lightbox__nav svg { width: 20px; height: 20px; }
+
+    /* ============================================================
+       Gastronomía · La mesa boliviana
+       ============================================================ */
+    .mesa { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .mesa__photo { position: relative; }
+    .mesa__photo-frame { aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-3); }
+    .mesa__photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .mesa__stamp {
+      position: absolute; bottom: -1.25rem; left: -1.25rem;
+      background: var(--terracotta); color: #fff; width: 132px; height: 132px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 1rem;
+    }
+    .mesa__stamp strong { font-family: var(--serif); font-size: 2.1rem; font-weight: 500; line-height: 1; }
+    .mesa__stamp span { font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; margin-top: .4rem; line-height: 1.4; }
+    .mesa__intro {
+      font-family: var(--body-serif); font-size: 1.02rem; line-height: 1.8; color: var(--ink-soft);
+      margin: 1.3rem 0 2rem;
+    }
+    .dish-list { border-top: 1px solid var(--line-strong); }
+    .dish { border-bottom: 1px solid var(--line-strong); }
+    .dish__trigger {
+      width: 100%; background: none; border: 0; padding: 1.05rem 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      text-align: left; color: var(--ink); transition: color .25s;
+    }
+    .dish__trigger:hover { color: var(--terracotta); }
+    .dish__name { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; }
+    .dish__origin { font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-left: .75rem; }
+    .dish__icon { width: 18px; height: 18px; flex: 0 0 auto; transition: transform .3s; color: var(--terracotta); }
+    .dish.is-open .dish__icon { transform: rotate(45deg); }
+    .dish__body {
+      display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease);
+    }
+    .dish.is-open .dish__body { grid-template-rows: 1fr; }
+    .dish__body-inner { overflow: hidden; }
+    .dish__body p {
+      font-family: var(--body-serif); font-size: .95rem; line-height: 1.7;
+      color: var(--muted); margin: 0 0 1.15rem; max-width: 56ch;
+    }
+
+    /* ============================================================
+       Cifras del país
+       ============================================================ */
+    .numbers { background: var(--ink); color: var(--paper); padding: clamp(3.5rem, 6vw, 5.5rem) 0; }
+    .numbers__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .numbers__head h2 {
+      font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 3.1rem); font-weight: 500;
+      margin: .6rem 0 0; line-height: 1;
+    }
+    .numbers__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(246, 242, 234, .16); }
+    .number { background: var(--ink); padding: 2rem clamp(1rem, 2.2vw, 2rem); }
+    .number__value {
+      font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.6rem); font-weight: 500;
+      line-height: 1; color: var(--ochre); font-variant-numeric: tabular-nums;
+    }
+    .number__label { font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-top: .9rem; }
+    .number__note { font-family: var(--body-serif); font-size: .88rem; line-height: 1.5; color: rgba(246, 242, 234, .6); margin-top: .45rem; }
+    .numbers__foot {
+      margin-top: 2rem; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(246, 242, 234, .45);
+    }
+
+    /* ============================================================
+       Entrevista / cita destacada
+       ============================================================ */
+    .interview { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .interview__quote {
+      font-family: var(--serif); font-size: clamp(2rem, 3.8vw, 3.4rem);
+      font-style: italic; font-weight: 500; line-height: 1.16; margin: 1.5rem 0 2rem;
+    }
+    .interview__quote::before { content: "“"; color: var(--terracotta); font-size: 1.3em; line-height: 0; vertical-align: -.18em; margin-right: .08em; }
+    .interview__author { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+    .interview__author strong { color: var(--ink); font-weight: 700; }
+    .interview__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-3); }
+    .interview__media img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ============================================================
+       Suscripción
+       ============================================================ */
+    .newsletter {
+      background: var(--paper-2); border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line); padding: clamp(4rem, 7vw, 6rem) 0;
+    }
+    .newsletter__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .newsletter__title {
+      font-family: var(--serif); font-size: clamp(2.3rem, 4.4vw, 3.8rem);
+      font-weight: 500; line-height: 1.02; margin: .8rem 0 1rem;
+    }
+    .newsletter__text { font-family: var(--body-serif); font-size: 1rem; line-height: 1.75; color: var(--muted); max-width: 48ch; margin: 0; }
+    .newsletter__form { display: flex; flex-direction: column; gap: .9rem; }
+    .newsletter__row { display: flex; gap: .65rem; flex-wrap: wrap; }
+    .field {
+      flex: 1 1 180px; background: var(--paper); border: 1px solid var(--line-strong);
+      padding: .95rem 1.05rem; font-size: .9rem; color: var(--ink); border-radius: 1px;
+      transition: border-color .25s;
+    }
+    .field::placeholder { color: #8B8880; }
+    .field:focus { outline: none; border-color: var(--terracotta); }
+    .newsletter__note { font-size: .72rem; color: var(--muted); line-height: 1.5; }
+    .form-msg { font-size: .82rem; min-height: 1.2rem; color: var(--terracotta-dark); font-weight: 600; }
+    .form-msg.is-success { color: #2E6B47; }
+
+    /* ============================================================
+       Pie de página
+       ============================================================ */
+    .footer { background: var(--night); color: rgba(246, 242, 234, .72); padding: 4.5rem 0 2rem; }
+    .footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 2.5rem; padding-bottom: 3.5rem; border-bottom: 1px solid rgba(246, 242, 234, .14); }
+    .footer__brand { font-family: var(--serif); font-size: 2.1rem; font-weight: 600; letter-spacing: .2em; text-indent: .2em; color: var(--paper); margin: .8rem 0 1rem; }
+    .footer__desc { font-family: var(--body-serif); font-size: .92rem; line-height: 1.7; max-width: 34ch; }
+    .footer__col h3 { font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ochre); margin: 0 0 1.2rem; }
+    .footer__col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+    .footer__col a, .footer__col li { font-size: .86rem; transition: color .25s; }
+    .footer__col a:hover { color: var(--ochre); }
+    .footer__bottom {
+      padding-top: 1.8rem; display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem; flex-wrap: wrap; font-size: .7rem; letter-spacing: .08em; color: rgba(246, 242, 234, .45);
+    }
+    .back-top {
+      display: inline-flex; align-items: center; gap: .5rem; background: none; border: 0;
+      color: rgba(246, 242, 234, .75); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .back-top:hover { color: var(--ochre); }
+    .back-top svg { width: 15px; height: 15px; }
+
+    /* ============================================================
+       Lector de artículos (modal)
+       ============================================================ */
+    .reader {
+      position: fixed; inset: 0; z-index: 250; background: rgba(10, 13, 14, .78);
+      backdrop-filter: blur(6px); display: none; justify-content: center;
+      overflow-y: auto; padding: clamp(1rem, 4vw, 3rem) clamp(.6rem, 3vw, 2rem);
+    }
+    .reader.is-open { display: flex; align-items: flex-start; }
+    .reader__panel {
+      position: relative; background: var(--paper); color: var(--ink);
+      width: min(100%, 860px); margin: auto; box-shadow: 0 30px 90px rgba(0, 0, 0, .35);
+      animation: rise .45s var(--ease);
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .reader__close {
+      position: sticky; top: 0; float: right; z-index: 5; margin: 1rem 1rem -3.5rem 0;
+      width: 42px; height: 42px; background: var(--ink); color: var(--paper); border: 0;
+      display: grid; place-items: center; transition: background .25s;
+    }
+    .reader__close:hover { background: var(--terracotta); }
+    .reader__close svg { width: 20px; height: 20px; }
+    .reader__hero { aspect-ratio: 16 / 9; background: var(--paper-3); overflow: hidden; }
+    .reader__hero img { width: 100%; height: 100%; object-fit: cover; }
+    .reader__body { padding: clamp(1.8rem, 5vw, 4rem); }
+    .reader__title {
+      font-family: var(--serif); font-size: clamp(2.3rem, 5vw, 3.9rem);
+      font-weight: 500; line-height: 1.03; margin: 1rem 0 1rem; letter-spacing: -.015em;
+    }
+    .reader__meta {
+      display: flex; gap: .8rem; flex-wrap: wrap; padding: 1rem 0 1.8rem;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    }
+    .reader__prose { font-family: var(--body-serif); font-size: 1.07rem; line-height: 1.85; color: var(--ink-soft); }
+    .reader__prose p { margin: 0 0 1.4rem; }
+    .reader__prose > p:first-of-type::first-letter {
+      font-family: var(--serif); font-size: 3.9rem; font-weight: 600; float: left;
+      line-height: .78; padding: .08em .12em 0 0; color: var(--terracotta);
+    }
+    .reader__pull {
+      font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-style: italic; line-height: 1.28; color: var(--terracotta);
+      border-left: 2px solid var(--terracotta); padding-left: 1.5rem; margin: 2.2rem 0;
+    }
+    .reader__foot { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .reader__credit { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+    /* Buscador */
+    .search {
+      position: fixed; inset: 0; z-index: 280; background: rgba(19, 24, 25, .97); color: var(--paper);
+      display: none; flex-direction: column; padding: clamp(1.5rem, 6vw, 5rem) var(--gutter);
+      overflow-y: auto;
+    }
+    .search.is-open { display: flex; }
+    .search__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: min(100%, 860px); margin: 0 auto 2.5rem; }
+    .search__top span { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ochre); }
+    .search__field-wrap { width: min(100%, 860px); margin: 0 auto; border-bottom: 1px solid rgba(246, 242, 234, .45); display: flex; align-items: center; gap: 1rem; padding-bottom: .8rem; }
+    .search__field-wrap svg { width: 24px; height: 24px; color: var(--ochre); flex: 0 0 auto; }
+    .search__input { flex: 1; background: none; border: 0; color: #fff; font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.8rem); outline: none; }
+    .search__input::placeholder { color: rgba(246, 242, 234, .35); }
+    .search__results { width: min(100%, 860px); margin: 2.5rem auto 0; display: grid; gap: .2rem; }
+    .search__result {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid rgba(246, 242, 234, .12);
+      text-align: left; background: none; border-left: 0; border-right: 0; border-top: 0;
+      color: var(--paper); transition: color .25s, padding-left .25s;
+    }
+    .search__result:hover { color: var(--ochre); padding-left: .5rem; }
+    .search__result strong { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; }
+    .search__result span { font-size: .65rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ochre); white-space: nowrap; }
+    .search__empty { font-family: var(--body-serif); color: rgba(246, 242, 234, .6); padding: 1.5rem 0; }
+
+    .toast {
+      position: fixed; bottom: 1.6rem; left: 50%; transform: translate(-50%, 20px);
+      background: var(--ink); color: var(--paper); padding: .85rem 1.4rem;
+      font-size: .8rem; letter-spacing: .04em; z-index: 400; opacity: 0;
+      pointer-events: none; transition: opacity .3s, transform .3s;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+    .img-fallback {
+      background: linear-gradient(135deg, #2E4A58 0%, #8C5E46 55%, #C2933E 100%);
+      position: relative;
+    }
+    .img-fallback img { opacity: 0; }
+    .img-fallback::after {
+      content: "ALTIPLANO · BOLIVIA"; position: absolute; inset: 0;
+      display: grid; place-items: center; font-family: var(--serif);
+      font-size: 1.4rem; letter-spacing: .25em; color: rgba(255, 255, 255, .75);
+    }
+
+    /* ============================================================
+       Adaptación responsiva
+       ============================================================ */
+    @media (max-width: 1080px) {
+      .header__date, .header__right .btn { display: none; }
+      .header__inner { grid-template-columns: auto 1fr auto; }
+      .brand { grid-column: 2; }
+      .header__left { grid-column: 1; }
+      .header__right { grid-column: 3; }
+      .manifesto__grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .numbers__grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 860px) {
+      :root { --header-h: 76px; }
+      .nav { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .hero { height: 680px; min-height: 600px; }
+      .hero__controls { bottom: 4.6rem; right: var(--gutter); }
+      .hero__dots { bottom: 1.3rem; }
+      .hero__credit { display: none; }
+      .story, .story--lead, .story--wide { grid-column: span 6; }
+      .story--lead { grid-column: span 12; }
+      .mesa, .interview, .newsletter__grid { grid-template-columns: 1fr; }
+      .mesa__photo { max-width: 540px; }
+      .mesa__stamp { left: auto; right: 1rem; bottom: -1rem; }
+      .interview__media { max-width: 480px; }
+    }
+    @media (max-width: 600px) {
+      .topbar__inner { justify-content: center; }
+      .topbar__item--hide { display: none; }
+      .brand__name { font-size: 1.75rem; letter-spacing: .16em; text-indent: .16em; }
+      .site-header.is-scrolled .brand__name { font-size: 1.45rem; }
+      .brand__tag { font-size: .5rem; letter-spacing: .18em; }
+      .hero { height: 640px; min-height: 580px; }
+      .hero__title { font-size: clamp(2.55rem, 11vw, 3.6rem); }
+      .hero__dek { font-size: .98rem; }
+      .hero__content { padding-bottom: 8rem; }
+      .hero__controls { bottom: 4.2rem; }
+      .hero__counter { display: none; }
+      .story, .story--lead, .story--wide { grid-column: span 12; }
+      .numbers__grid { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
+      .dish__origin { display: block; margin: .2rem 0 0; }
+      .dish__trigger { align-items: flex-start; }
+      .lightbox__nav--prev { left: .5rem; }
+      .lightbox__nav--next { right: .5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       Barra de contexto y cabecera
+       ============================================================ -->
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <span class="topbar__item topbar__item--hide"><i class="topbar__dot"></i> Edición Nº 07 · Diciembre 2026</span>
+      <span class="topbar__item">La Paz, Bolivia <span class="topbar__dot"></span> <span class="topbar__clock" id="lapazClock">--:--</span> hora local</span>
+      <span class="topbar__item topbar__item--hide">3.640 m s. n. m. · Revista independiente</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header__inner">
+      <div class="header__left">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <span class="header__date">Cultura · Territorio · Memoria</span>
+      </div>
+
+      <a class="brand" href="#inicio" aria-label="ALTIPLANO, portada">
+        <svg class="brand__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M16 4h8v8h8v8h-8v8h-8v-8H8v-8h8V4z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M20 12v16M12 20h16" stroke="currentColor" stroke-width="1.1"/>
+          <circle cx="20" cy="20" r="2.4" fill="currentColor"/>
+        </svg>
+        <span class="brand__name">ALTIPLANO</span>
+        <span class="brand__tag">Revista boliviana · Nº 07</span>
+      </a>
+
+      <div class="header__right">
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#historias" class="active">Historias</a>
+          <a href="#cuaderno">Cuaderno</a>
+          <a href="#mesa">La mesa</a>
+          <a href="#cifras">Bolivia</a>
+          <a href="#suscripcion">Cartas</a>
+        </nav>
+        <button class="icon-btn" id="searchToggle" aria-label="Buscar artículos" title="Buscar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        </button>
+        <a class="btn btn--solid" href="#suscripcion">Suscríbete</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Cerrar menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <a href="#historias">Historias</a>
+    <a href="#cuaderno">Cuaderno de campo</a>
+    <a href="#mesa">La mesa boliviana</a>
+    <a href="#cifras">Bolivia en cifras</a>
+    <a href="#entrevista">La entrevista</a>
+    <a href="#suscripcion">Cartas del Altiplano</a>
+    <div class="mobile-menu__foot">Edición Nº 07 · La Paz, Bolivia · 3.640 m s. n. m.</div>
+  </div>
+
+  <main id="contenido">
+    <!-- ============================================================
+         Portada / Carrusel
+         ============================================================ -->
+    <section class="hero" id="inicio" aria-label="Historias de portada" aria-roledescription="carrusel">
+      <div class="hero__slide is-active" data-slide="0">
+        <img class="hero__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Vista_del_centro_de_La_Paz.jpg/1920px-Vista_del_centro_de_La_Paz.jpg" alt="Vista panorámica del centro de La Paz con el Nevado Illimani al fondo" data-fallback>
+        <div class="hero__shade"></div>
+      </div>
+      <div class="hero__slide" data-slide="1">
+        <img class="hero__img" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Salar_Uyuni_au01.jpg" alt="Extensión blanca del Salar de Uyuni bajo un cielo azul" data-fallback>
+        <div class="hero__shade"></div>
+      </div>
+      <div class="hero__slide" data-slide="2">
+        <img class="hero__img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/PUERTA_DEL_SOL_TIWANAKU.jpg/1920px-PUERTA_DEL_SOL_TIWANAKU.jpg" alt="Puerta del Sol del sitio arqueológico de Tiwanaku" data-fallback>
+        <div class="hero__shade"></div>
+      </div>
+
+      <div class="hero__credit" id="heroCredit">Fotografía · Wikimedia Commons</div>
+
+      <div class="wrap hero__content">
+        <div class="hero__text" id="heroText">
+          <span class="hero__kicker" id="heroKicker">Portada · Crónica urbana</span>
+          <h1 class="hero__title" id="heroTitle">La ciudad que <em>aprendió a subir</em></h1>
+          <p class="hero__dek" id="heroDek">Entre barrancos, cablecitos y azoteas, La Paz escribe su cotidianidad a 3.640 metros: una metrópoli que se negó a elegir entre la altura y el horizonte.</p>
+          <div class="hero__meta" id="heroMeta"><span>La Paz</span><span>Por Redacción Altiplano</span><span>7 min de lectura</span></div>
+          <div class="hero__actions">
+            <button class="btn btn--solid" id="heroRead" data-article="la-paz-cielo">Leer el reportaje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            <a class="btn btn--light" href="#historias">Explorar la edición</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__dots" id="heroDots" role="tablist" aria-label="Seleccionar portada">
+        <button class="hero__dot is-active" data-dot="0" role="tab" aria-selected="true" aria-label="Portada 1"></button>
+        <button class="hero__dot" data-dot="1" role="tab" aria-selected="false" aria-label="Portada 2"></button>
+        <button class="hero__dot" data-dot="2" role="tab" aria-selected="false" aria-label="Portada 3"></button>
+      </div>
+      <div class="hero__controls">
+        <span class="hero__counter"><strong id="heroNum">01</strong> / 03</span>
+        <div class="hero__arrows">
+          <button class="hero__arrow" id="heroPrev" aria-label="Portada anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="hero__arrow" id="heroNext" aria-label="Portada siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motivo geométrico andino -->
+    <svg class="motif-strip" viewBox="0 0 120 16" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="tejido" width="40" height="16" patternUnits="userSpaceOnUse">
+          <rect width="40" height="16" fill="#F6F2EA"/>
+          <path d="M0 8 8 0l8 8-8 8zM20 8l8-8 8 8-8 8z" fill="#A93A2B" opacity=".9"/>
+          <path d="M8 8 4 4M8 8l4-4M8 8 4 12M8 8l4 4M28 8l-4-4M28 8l4-4M28 8l-4 4M28 8l4 4" stroke="#EDE5D7" stroke-width=".8"/>
+          <rect x="18" y="7" width="4" height="2" fill="#C2933E"/>
+        </pattern>
+      </defs>
+      <rect width="120" height="16" fill="url(#tejido)"/>
+    </svg>
+
+    <!-- Manifiesto editorial -->
+    <section class="manifesto">
+      <div class="wrap manifesto__grid reveal">
+        <div class="manifesto__label"><span class="eyebrow">Nota de los editores</span></div>
+        <div>
+          <blockquote class="manifesto__quote">Hablar de Bolivia es hablar de <em>altura</em>, de memoria y de una geometría que aún se teje a mano.</blockquote>
+          <p class="manifesto__text">ALTIPLANO es una revista de crónicas, fotografía y pensamiento sobre el país que se levanta entre el Altiplano, los valles y el oriente. Recorremos ciudades, minerales, cocinas y lenguas con la calma que exige el territorio: sin prisa, sin clichés y con el oído atento a quienes lo habitan.</p>
+          <div class="manifesto__signature">Redacción · La Paz, Bolivia</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Historias del territorio · Cuadrícula filtrable
+         ============================================================ -->
+    <section class="section section--alt" id="historias">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Cuaderno principal</span>
+            <h2 class="section__title">Historias del territorio</h2>
+          </div>
+          <p class="section__sub">Reportajes de largo aliento desde los nueve departamentos: paisajes que se leen como documentos y voces que los sostienen.</p>
+        </div>
+
+        <div class="filters reveal">
+          <div class="filters__list" id="filterList" role="group" aria-label="Filtrar historias por sección">
+            <button class="filter-btn is-active" data-filter="todos">Todos</button>
+            <button class="filter-btn" data-filter="Territorio">Territorio</button>
+            <button class="filter-btn" data-filter="Historia">Historia</button>
+            <button class="filter-btn" data-filter="Arquitectura">Arquitectura</button>
+            <button class="filter-btn" data-filter="Gastronomía">Gastronomía</button>
+            <button class="filter-btn" data-filter="Memoria">Memoria</button>
+            <button class="filter-btn" data-filter="Cultura">Cultura</button>
+          </div>
+          <span class="filters__count" id="filterCount">8 historias</span>
+        </div>
+
+        <div class="story-grid" id="storyGrid">
+          <article class="story story--lead reveal" data-category="Territorio" data-article="salar-espejo" tabindex="0" role="button" aria-label="Leer: El espejo más grande del planeta">
+            <div class="story__media">
+              <span class="story__badge">Reportaje central</span>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Salar_Uyuni_au01.jpg" alt="Salar de Uyuni, llanura salina de Bolivia" loading="lazy" data-fallback>
+            </div>
+            <span class="story__cat">Territorio · Uyuni, Potosí</span>
+            <h3 class="story__title">El espejo más grande del planeta</h3>
+            <p class="story__excerpt">Diez mil quinientos ochenta y dos kilómetros cuadrados de sal, cielo y silencio. En la estación lluviosa, el Salar de Uyuni deja de ser suelo para convertirse en una pregunta sobre el límite entre la tierra y el aire.</p>
+            <div class="story__foot"><span>Redacción Altiplano · 8 min</span><span class="story__read">Leer historia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+          </article>
+
+          <article class="story reveal" data-category="Memoria" data-article="cerro-rico" tabindex="0" role="button" aria-label="Leer: El cerro que todavía respira">
+            <div class="story__media">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/Cerro_ricco.jpg" alt="Cerro Rico de Potosí visto desde la ciudad" loading="lazy" data-fallback>
+            </div>
+            <span class="story__cat">Memoria · Potosí</span>
+            <h3 class="story__title">El cerro que todavía respira</h3>
+            <p class="story__excerpt">Cuatro siglos después de la plata, Potosí sigue conversando con su montaña: entre socavones, cooperativas y oficios heredados, la ciudad administra una memoria que no se ha cerrado.</p>
+            <div class="story__foot"><span>6 min de lectura</span><span class="story__read">Leer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+          </article>
+
+          <article class="story reveal" data-category="Territorio" data-article="titicaca-agua" tabindex="0" role="button" aria-label="Leer: Donde el agua guarda los nombres">
+            <div class="story__media">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Isladelsol.jpg" alt="Isla del Sol en el Lago Titicaca" loading="lazy" data-fallback>
+            </div>
+            <span class="story__cat">Territorio · La Paz</span>
+            <h3 class="story__title">Donde el agua guarda los nombres</h3>
+            <p class="story__excerpt">En las orillas del Titicaca, el paisaje se nombra en aymara y quechua. Recorrer la Isla del Sol es atravesar una cartografía donde cada quebrada conserva una historia de origen.</p>
+            <div class="story__foot"><span>7 min de lectura</span><span class="story__read">Leer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+          </article>
+
+          <article class="story story--wide reveal" data-category="Arquitectura" data-article="sucre-luz" tabindex="0" role="button" aria-label="Leer: Sucre, la luz de los patios">
+            <div class="story__media">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Sucre%2C_Capital_de_Bolivia.jpg/1920px-Sucre%2C_Capital_de_Bolivia.jpg" alt="Vista de la ciudad de Sucre y su arquitectura colonial" loading="lazy" data-fallback>
+            </div>
+            <span class="story__cat">Arquitectura · Chuquisaca</span>
+            <h3 class="story__title">Sucre, la luz de los patios</h3>
+            <p class="story__excerpt">Cal blanca, teja de barro y patios que organizan la sombra. Un paseo por la capital constitucional para entender cómo la piedra y el clima dictaron una manera de vivir.</p>
+            <div class="story__foot"><span>5 min de lectura</span><span class="story__read">Leer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+          </article>
+
+          <article class="story story--wide reveal" data-category="Arquitectura" data-article="teleferico" tabindex="0" role="button" aria-label="Leer: El cielo como avenida">
+            <div class="story__media">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/L%C3%ADnea_Roja_de_Mi_Telef%C3%A9rico_en_La_Paz%2C_Bolivia.jpg/1920px-L%C3%ADnea_Roja_de_Mi_Telef%C3%A9rico_en_La_Paz%2C_Bolivia.jpg" alt="Cabinas de Mi Teleférico sobre La Paz" loading="lazy" data-fallback>
+            </div>
+            <span class="story__cat">Arquitectura · La Paz / El Alto</span>
+            <h3 class="story__title">El cielo como avenida</h3>
+            <p class="story__excerpt">Mi Teleférico unió dos ciudades separadas por un barranco y cambió la forma de mirar el occidente boliviano. Crónica de un sistema que convirtió el transporte en mirador.</p>
+            <div class="story__foot"><span>6 min de lectura</span><span class="story__read">Leer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+          </article>
+
+          <article class="story reveal" data-category="Historia" data-article="tiwanaku-tiempo" tabindex="0" role="button" aria-label="Leer: Piedras que recuerdan">
+            <div class="story__media">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/PUERTA_DEL_SOL_TIWANAKU.jpg/1920px-PUERTA_DEL_SOL_TIWANAKU.jpg" alt="Puerta del Sol en Tiwanaku" loading="lazy" data-fallback>
+            </div>
+            <span class="story__cat">Historia · Tiwanaku</span>
+            <h3 class="story__title">Piedras que recuerdan</h3>
+            <p class="story__excerpt">Antes de los mapas modernos, Tiwanaku trazó una cosmología en piedra. Una lectura de la Puerta del Sol y de los monolitos que siguen ordenando el tiempo andino.</p>
+            <div class="story__foot"><span>9 min de lectura</span><span class="story__read">Leer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+          </article>
+
+          <article class="story reveal" data-category="Gastronomía" data-article="mesa-boliviana" tabindex="0" role="button" aria-label="Leer: Un mapa en once ingredientes">
+            <div class="story__media">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Salte%C3%B1as_de_Bolivia.jpg/1920px-Salte%C3%B1as_de_Bolivia.jpg" alt="Salteñas bolivianas recién horneadas" loading="lazy" data-fallback>
+            </div>
+            <span class="story__cat">Gastronomía · Todo el país</span>
+            <h3 class="story__title">Un mapa en once ingredientes</h3>
+            <p class="story__excerpt">De la salteña de mediodía al api de la tarde: la cocina boliviana reúne altitude, maíz, ají y mestizaje en una mesa que cambia de acento a cada departamento.</p>
+            <div class="story__foot"><span>5 min de lectura</span><span class="story__read">Leer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+          </article>
+
+          <article class="story reveal" data-category="Cultura" data-article="la-paz-cielo" tabindex="0" role="button" aria-label="Leer: La ciudad que aprendió a subir">
+            <div class="story__media">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/La_Paz_city_with_Illimani%2C_Bolivia.jpg/1920px-La_Paz_city_with_Illimani%2C_Bolivia.jpg" alt="La Paz con el Nevado Illimani al fondo" loading="lazy" data-fallback>
+            </div>
+            <span class="story__cat">Cultura · La Paz</span>
+            <h3 class="story__title">La ciudad que aprendió a subir</h3>
+            <p class="story__excerpt">Mercados, escaleras, feria de artesanía y el Illimani como brújula: un retrato de la capital administrativa que hace de la pendiente su identidad.</p>
+            <div class="story__foot"><span>7 min de lectura</span><span class="story__read">Leer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Cuaderno de campo · Galería con lightbox
+         ============================================================ -->
+    <section class="section" id="cuaderno">
+      <div class="wrap">
+        <div class="gallery-head reveal">
+          <div>
+            <span class="eyebrow">Fotografía</span>
+            <h2 class="section__title">Cuaderno de campo</h2>
+          </div>
+          <span class="gallery-hint">Desliza · Haz clic para ampliar</span>
+        </div>
+
+        <div class="gallery reveal" id="gallery">
+          <button class="gallery__item" data-index="0" aria-label="Ampliar imagen: Salar de Uyuni">
+            <div class="gallery__frame">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Salar_Uyuni_au01.jpg" alt="Salar de Uyuni" loading="lazy" data-fallback>
+              <span class="gallery__zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M11 8v6M8 11h6"/></svg></span>
+            </div>
+            <div class="gallery__caption"><span class="gallery__place">Salar de Uyuni · Potosí</span><span class="gallery__num">01</span></div>
+          </button>
+          <button class="gallery__item" data-index="1" aria-label="Ampliar imagen: Mi Teleférico en La Paz">
+            <div class="gallery__frame">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/L%C3%ADnea_Roja_de_Mi_Telef%C3%A9rico_en_La_Paz%2C_Bolivia.jpg/1920px-L%C3%ADnea_Roja_de_Mi_Telef%C3%A9rico_en_La_Paz%2C_Bolivia.jpg" alt="Línea Roja de Mi Teleférico en La Paz" loading="lazy" data-fallback>
+              <span class="gallery__zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M11 8v6M8 11h6"/></svg></span>
+            </div>
+            <div class="gallery__caption"><span class="gallery__place">Mi Teleférico · La Paz</span><span class="gallery__num">02</span></div>
+          </button>
+          <button class="gallery__item" data-index="2" aria-label="Ampliar imagen: Sucre">
+            <div class="gallery__frame">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Sucre%2C_Capital_de_Bolivia.jpg/1920px-Sucre%2C_Capital_de_Bolivia.jpg" alt="Ciudad de Sucre" loading="lazy" data-fallback>
+              <span class="gallery__zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M11 8v6M8 11h6"/></svg></span>
+            </div>
+            <div class="gallery__caption"><span class="gallery__place">Sucre · Chuquisaca</span><span class="gallery__num">03</span></div>
+          </button>
+          <button class="gallery__item" data-index="3" aria-label="Ampliar imagen: Cerro Rico de Potosí">
+            <div class="gallery__frame">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/Cerro_ricco.jpg" alt="Cerro Rico de Potosí" loading="lazy" data-fallback>
+              <span class="gallery__zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M11 8v6M8 11h6"/></svg></span>
+            </div>
+            <div class="gallery__caption"><span class="gallery__place">Cerro Rico · Potosí</span><span class="gallery__num">04</span></div>
+          </button>
+          <button class="gallery__item" data-index="4" aria-label="Ampliar imagen: Isla del Sol">
+            <div class="gallery__frame">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Isladelsol.jpg" alt="Isla del Sol en el Lago Titicaca" loading="lazy" data-fallback>
+              <span class="gallery__zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M11 8v6M8 11h6"/></svg></span>
+            </div>
+            <div class="gallery__caption"><span class="gallery__place">Isla del Sol · Titicaca</span><span class="gallery__num">05</span></div>
+          </button>
+          <button class="gallery__item" data-index="5" aria-label="Ampliar imagen: Puerta del Sol de Tiwanaku">
+            <div class="gallery__frame">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/PUERTA_DEL_SOL_TIWANAKU.jpg/1920px-PUERTA_DEL_SOL_TIWANAKU.jpg" alt="Puerta del Sol en Tiwanaku" loading="lazy" data-fallback>
+              <span class="gallery__zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8M11 8v6M8 11h6"/></svg></span>
+            </div>
+            <div class="gallery__caption"><span class="gallery__place">Tiwanaku · La Paz</span><span class="gallery__num">06</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Gastronomía · La mesa boliviana
+         ============================================================ -->
+    <section class="section section--alt" id="mesa">
+      <div class="wrap mesa">
+        <div class="mesa__photo reveal">
+          <div class="mesa__photo-frame">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Salte%C3%B1as_de_Bolivia.jpg/1920px-Salte%C3%B1as_de_Bolivia.jpg" alt="Salteñas bolivianas servidas en una mesa" loading="lazy" data-fallback>
+          </div>
+          <div class="mesa__stamp"><strong>37</strong><span>lenguas oficiales, muchas mesas</span></div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Gastronomía</span>
+          <h2 class="section__title">La mesa boliviana</h2>
+          <p class="mesa__intro">Cada plato cuenta una geografía. El maíz de los valles, la papa del altiplano, el ají del oriente y la sal de Uyuni se encuentran en una cocina que se sirve sin formalismos pero con mucha memoria. Despliega los nombres para descubrirlos.</p>
+
+          <div class="dish-list" id="dishList">
+            <div class="dish is-open">
+              <button class="dish__trigger" aria-expanded="true"><span><span class="dish__name">Salteña</span><span class="dish__origin">La Paz · Todo el país</span></span><svg class="dish__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="dish__body"><div class="dish__body-inner"><p>Empanada horneada de masa dorada, rellena de carne o pollo con papa, arvejas, ají, cebolla y el caldo que se bebe con cuidado en el primer bocado. Se come de mediodía, de pie o en la plaza, y cada familia defiende su receta.</p></div></div>
+            </div>
+            <div class="dish">
+              <button class="dish__trigger" aria-expanded="false"><span><span class="dish__name">Sopa de maní</span><span class="dish__origin">Cochabamba · Valles</span></span><svg class="dish__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="dish__body"><div class="dish__body-inner"><p>Caldo espeso de maní molido con papa, zanahoria y carne, terminado con fideo y perejil. Es alimento de domingo y de resfriados, una de las maneras más cálidas de recibir a alguien en casa.</p></div></div>
+            </div>
+            <div class="dish">
+              <button class="dish__trigger" aria-expanded="false"><span><span class="dish__name">Llajwa</span><span class="dish__origin">Cochabamba · Acompañamiento</span></span><svg class="dish__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="dish__body"><div class="dish__body-inner"><p>Salsa fresca de locoto y tomate molidos en batán o licuadora, con cebolla y cilantro. Acompaña salteñas, sopa de maní, empanadas y casi cualquier plato: el condimento que da conversación a la mesa.</p></div></div>
+            </div>
+            <div class="dish">
+              <button class="dish__trigger" aria-expanded="false"><span><span class="dish__name">Api morado</span><span class="dish__origin">La Paz · Bebida</span></span><svg class="dish__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="dish__body"><div class="dish__body-inner"><p>Bebida caliente a base de maíz morado, canela y clavo de olor, espesada con chuño o maíz molido. Se sirve en las tardes frías de la ciudad junto a pasteles o buñuelos, en vasos que calientan las manos.</p></div></div>
+            </div>
+            <div class="dish">
+              <button class="dish__trigger" aria-expanded="false"><span><span class="dish__name">Sajta de pollo</span><span class="dish__origin">Valles y oriente</span></span><svg class="dish__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
+              <div class="dish__body"><div class="dish__body-inner"><p>Guiso de pollo con ají amarillo, cebolla, tomate y especias, servido con arroz, papa o plátano. Muestra con claridad el diálogo entre los ingredientes andinos y los del oriente boliviano.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Bolivia en cifras
+         ============================================================ -->
+    <section class="numbers" id="cifras">
+      <div class="wrap">
+        <div class="numbers__head reveal">
+          <div>
+            <span class="eyebrow eyebrow--light">Contexto · Bolivia</span>
+            <h2>Un país que se mide en altura y diversidad</h2>
+          </div>
+          <span class="gallery-hint">Datos de referencia · Estado Plurinacional de Bolivia</span>
+        </div>
+        <div class="numbers__grid reveal">
+          <div class="number"><div class="number__value" data-count="37">0</div><div class="number__label">Lenguas oficiales</div><p class="number__note">Castellano y 36 lenguas indígenas reconocidas por la Constitución.</p></div>
+          <div class="number"><div class="number__value" data-count="9">0</div><div class="number__label">Departamentos</div><p class="number__note">De los Andes al Chaco, pasando por valles y llanuras tropicales.</p></div>
+          <div class="number"><div class="number__value" data-count="6542" data-format="thousands">0</div><div class="number__label">Metros · Nevado Sajama</div><p class="number__note">La cima más alta del país, en el departamento de Oruro.</p></div>
+          <div class="number"><div class="number__value" data-count="10582" data-format="thousands">0</div><div class="number__label">Km² · Salar de Uyuni</div><p class="number__note">El mayor depósito de sal del mundo, en Potosí.</p></div>
+        </div>
+        <p class="numbers__foot">La Paz, sede de gobierno · 3.640 m s. n. m. · Sucre, capital constitucional</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Entrevista destacada
+         ============================================================ -->
+    <section class="section" id="entrevista">
+      <div class="wrap interview">
+        <div class="reveal">
+          <span class="eyebrow">La conversación</span>
+          <blockquote class="interview__quote">En los Andes el tiempo no se mide solo en horas: se mide en cosechas, en lluvias y en la paciencia de las piedras que siguen en pie.</blockquote>
+          <div class="interview__author">Fragmento de la entrevista con <strong>María Elena Quispe</strong>, guardiana de la memoria oral del altiplano · La Paz</div>
+          <button class="btn btn--solid" data-article="entrevista">Leer la entrevista <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="interview__media reveal">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/La_Paz%2C_Bolivia_%28lapaz%29.jpg/1920px-La_Paz%2C_Bolivia_%28lapaz%29.jpg" alt="Paisaje urbano de La Paz y sus calles" loading="lazy" data-fallback>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Suscripción
+         ============================================================ -->
+    <section class="newsletter" id="suscripcion">
+      <div class="wrap newsletter__grid">
+        <div class="reveal">
+          <span class="eyebrow">Correspondencia</span>
+          <h2 class="newsletter__title">Cartas del Altiplano</h2>
+          <p class="newsletter__text">Un envío quincenal con crónicas inéditas, fotografía, agenda cultural y lecturas sobre Bolivia. Sin ruido, sin prisa: como una carta que llega al correo un domingo por la mañana.</p>
+        </div>
+        <form class="newsletter__form reveal" id="newsletterForm" novalidate>
+          <div class="newsletter__row">
+            <label class="sr-only" for="subscriberName">Tu nombre</label>
+            <input class="field" id="subscriberName" type="text" placeholder="Tu nombre" autocomplete="name" required>
+            <label class="sr-only" for="subscriberEmail">Tu correo electrónico</label>
+            <input class="field" id="subscriberEmail" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+          </div>
+          <button class="btn btn--solid" type="submit">Recibir las cartas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          <p class="newsletter__note">Demostración editorial: los datos se guardan únicamente en este navegador. Puedes darte de baja cuando quieras.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       Pie de página
+       ============================================================ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <span class="eyebrow eyebrow--light">Revista independiente</span>
+          <div class="footer__brand">ALTIPLANO</div>
+          <p class="footer__desc">Cultura, territorio y memoria del Estado Plurinacional de Bolivia. Editada en La Paz a 3.640 metros sobre el nivel del mar.</p>
+        </div>
+        <div class="footer__col">
+          <h3>Secciones</h3>
+          <ul>
+            <li><a href="#historias">Historias del territorio</a></li>
+            <li><a href="#cuaderno">Cuaderno de campo</a></li>
+            <li><a href="#mesa">La mesa boliviana</a></li>
+            <li><a href="#cifras">Bolivia en cifras</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>La revista</h3>
+          <ul>
+            <li><a href="#entrevista">Entrevistas</a></li>
+            <li><a href="#suscripcion">Cartas del Altiplano</a></li>
+            <li><a href="#inicio">Edición Nº 07</a></li>
+            <li><a href="#contenido">Volver al inicio</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Contacto y créditos</h3>
+          <ul>
+            <li>redaccion@altiplano.bo</li>
+            <li>La Paz, Bolivia</li>
+            <li>Fotografías: colaboradores de Wikimedia Commons</li>
+            <li>Diseño y edición: ALTIPLANO · 2026</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 ALTIPLANO · Revista editorial boliviana · Hecho con respeto por la memoria andina</span>
+        <button class="back-top" id="backTop">Volver arriba <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lector de artículos -->
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" aria-hidden="true">
+    <div class="reader__panel">
+      <button class="reader__close" id="readerClose" aria-label="Cerrar artículo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      <div class="reader__hero"><img id="readerImg" src="" alt=""></div>
+      <div class="reader__body">
+        <span class="eyebrow" id="readerCat"></span>
+        <h2 class="reader__title" id="readerTitle"></h2>
+        <div class="reader__meta" id="readerMeta"></div>
+        <div class="reader__prose" id="readerProse"></div>
+        <div class="reader__foot">
+          <span class="reader__credit" id="readerCredit"></span>
+          <button class="btn" id="readerShare">Copiar enlace</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buscador -->
+  <div class="search" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Buscar en la revista" aria-hidden="true">
+    <div class="search__top">
+      <span>Archivo ALTIPLANO · Buscar</span>
+      <button class="icon-btn" id="searchClose" aria-label="Cerrar buscador" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="search__field-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input class="search__input" id="searchInput" type="search" placeholder="Uyuni, Potosí, salteñas, Tiwanaku…" aria-label="Término de búsqueda">
+    </div>
+    <div class="search__results" id="searchResults"></div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galería de fotografías" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Cerrar galería"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Fotografía anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Fotografía siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="lightbox__inner">
+      <div class="lightbox__stage"><img id="lightboxImg" src="" alt=""></div>
+      <div class="lightbox__caption"><span id="lightboxCaption"></span><span class="lightbox__count" id="lightboxCount"></span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ==========================================================
+         Datos editoriales
+         ========================================================== */
+      const IMG = {
+        uyuni: 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Salar_Uyuni_au01.jpg',
+        tiwanaku: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/PUERTA_DEL_SOL_TIWANAKU.jpg/1920px-PUERTA_DEL_SOL_TIWANAKU.jpg',
+        cerro: 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Cerro_ricco.jpg',
+        isla: 'https://upload.wikimedia.org/wikipedia/commons/3/36/Isladelsol.jpg',
+        sucre: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Sucre%2C_Capital_de_Bolivia.jpg/1920px-Sucre%2C_Capital_de_Bolivia.jpg',
+        teleferico: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/L%C3%ADnea_Roja_de_Mi_Telef%C3%A9rico_en_La_Paz%2C_Bolivia.jpg/1920px-L%C3%ADnea_Roja_de_Mi_Telef%C3%A9rico_en_La_Paz%2C_Bolivia.jpg',
+        saltenas: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Salte%C3%B1as_de_Bolivia.jpg/1920px-Salte%C3%B1as_de_Bolivia.jpg',
+        lapaz: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Vista_del_centro_de_La_Paz.jpg/1920px-Vista_del_centro_de_La_Paz.jpg',
+        lapazIllimani: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/La_Paz_city_with_Illimani%2C_Bolivia.jpg/1920px-La_Paz_city_with_Illimani%2C_Bolivia.jpg',
+        lapazVista: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/La_Paz%2C_Bolivia_%28lapaz%29.jpg/1920px-La_Paz%2C_Bolivia_%28lapaz%29.jpg',
+        potosi: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Vista_de_la_Villa_Imperial_de_Potos%C3%AD.jpg'
+      };
+
+      const articulos = {
+        'la-paz-cielo': {
+          cat: 'Cultura · La Paz',
+          kicker: 'Portada · Crónica urbana',
+          title: 'La ciudad que aprendió a subir',
+          author: 'Redacción Altiplano',
+          time: '7 min de lectura',
+          place: 'La Paz, Bolivia',
+          image: IMG.lapazIllimani,
+          alt: 'La Paz con el Nevado Illimani al fondo',
+          credit: 'Fotografía · Wikimedia Commons',
+          lead: 'A 3.640 metros sobre el nivel del mar, La Paz no se extiende como otras ciudades: se levanta, se dobla sobre sus propios barrancos y aprende a mirar el mundo desde la pendiente.',
+          paragraphs: [
+            'La primera lección de la ciudad es que el mapa no sirve de mucho sin las piernas. Las calles suben en zigzag, los mercados se escalonan por alturas y cada esquina ofrece un tejado desde el que se adivina el Illimani. Lo que en otra latitud sería un obstáculo, aquí se volvió forma de vida: la escalera pública, el ascensor de barrio, el minibús que trepa con paciencia.',
+            'En el centro, las fachadas de piedra y los balcones de madera conviven con los toldores de los mercados de artesanía. El sonido de la ciudad cambia según la hora: temprano predominan las campanas y el rodar de los carros; al mediodía, las voces de quienes anuncian salteñas, pan deoro y jugos; al atardecer, el silbato de los cables que cruzan el valle.',
+            'La Paz también es una conversación permanente con El Alto, su vecina de altura, unida hoy por rutas y cabinas pero separada por siglos de historia social. Mirar las dos ciudades juntas es entender que el occidente boliviano no se explica desde un solo centro, sino desde el movimiento entre ambas orillas.',
+            'Quizá por eso sus habitantes hablan del tiempo con otra medida: se dicen «nos vemos en la plaza» y añaden una hora, una cuadra y un cambio de altitude. En esta ciudad, llegar siempre implica haber subido algo, aunque sea solo la mirada.'
+          ],
+          pull: 'Aquí la geografía no es escenario: es interlocutora.'
+        },
+        'salar-espejo': {
+          cat: 'Territorio · Uyuni, Potosí',
+          kicker: 'Reportaje central',
+          title: 'El espejo más grande del planeta',
+          author: 'Redacción Altiplano',
+          time: '8 min de lectura',
+          place: 'Salar de Uyuni, Potosí',
+          image: IMG.uyuni,
+          alt: 'Extensión del Salar de Uyuni',
+          credit: 'Fotografía · Wikimedia Commons',
+          lead: 'Diez mil quinientos ochenta y dos kilómetros cuadrados de sal, cielo y silencio. En la estación lluviosa, el Salar de Uyuni deja de ser suelo para convertirse en una pregunta sobre el límite entre la tierra y el aire.',
+          paragraphs: [
+            'Llegar al salar es atravesar primero el altiplano potosí: tierras ocre, cactus y pequeños caseríos que se suceden hasta que el horizonte se aplana de golpe. La llanura salina no tiene degradados ni accidentes; tiene una luz que se multiplica y un calor que se refleja desde abajo.',
+            'Durante los meses secos, la costra de sal forma hexágonos perfectos que crujen bajo las ruedas. Los viajeros se detienen a fotografiar los mongotes de sal, los montículos que los trabajadores levantan a mano durante la zafra, y las islas de roca que emergen como barcos varados.',
+            'Cuando las lluvias cubren la superficie con unos pocos centímetros de agua, el paisaje cambia de naturaleza: el cielo se duplica y los coches parecen flotar. No hay sombras, no hay referencia de escala; el visitante se vuelve parte de una fotografía que se mueve.',
+            'Más allá de la postal, el salar es una reserva estratégica de litio y un ecosistema frágil que sostiene a comunidades originarias, flamencos y tunes. Hablar de Uyuni exige sostener juntas la belleza del espejo y la responsabilidad de cuidar lo que lo hace posible.'
+          ],
+          pull: 'En el salar, el horizonte deja de ser una línea para volverse una superficie.'
+        },
+        'tiwanaku-tiempo': {
+          cat: 'Historia · Tiwanaku',
+          kicker: 'Arqueología y memoria',
+          title: 'Piedras que recuerdan',
+          author: 'Redacción Altiplano',
+          time: '9 min de lectura',
+          place: 'Tiwanaku, La Paz',
+          image: IMG.tiwanaku,
+          alt: 'Puerta del Sol del sitio arqueológico de Tiwanaku',
+          credit: 'Fotografía · Wikimedia Commons',
+          lead: 'A setenta kilómetros de La Paz, los bloques de andesita de Tiwanaku siguen ordenando el espacio y el calendario de una cultura que floreció mucho antes de la llegada de los europeos.',
+          paragraphs: [
+            'La Puerta del Sol concentra en una sola pieza una cosmovisión completa: las franjas geométricas, las figuras estilizadas y el personaje central que sostiene dos báculos han sido leídos durante décadas como un calendario, un mapa del tiempo y una declaración de pertenencia al mundo andino.',
+            'Junto a ella, los monolitos antropomorfos y las plataformas de Akapana y Pumapunku revelan una arquitectura concebida para trabajar con la luz, el agua y la altura. Las piedras encajan sin mortero, con una precisión que todavía despierta preguntas sobre cómo fueron talladas y trasladadas.',
+            'Tiwanaku fue mucho más que un centro ceremonial: articuló rutas, intercambios y sistemas agrícolas en torno al Lago Titicaca. Su influencia se reconoce en la cerámica, los tejidos y las formas de organización que persistieron en los siglos posteriores.',
+            'Visitar el sitio con calma permite entender que la historia andina no está únicamente en los libros. Está también en el desgaste de una escalinata, en la orientación de un muro y en la manera en que las comunidades cercanas siguen nombrando estas piedras.'
+          ],
+          pull: 'Cada bloque es una frase de una lengua que todavía se lee con los pies.'
+        },
+        'cerro-rico': {
+          cat: 'Memoria · Potosí',
+          kicker: 'Crónica de la memoria',
+          title: 'El cerro que todavía respira',
+          author: 'Redacción Altiplano',
+          time: '6 min de lectura',
+          place: 'Potosí, Bolivia',
+          image: IMG.cerro,
+          alt: 'Cerro Rico de Potosí',
+          credit: 'Fotografía · Wikimedia Commons',
+          lead: 'Visto desde cualquier calle de Potosí, el Cerro Rico domina el paisaje con su perfil erosionado. Cuatro siglos de extracción no han agotado la conversación entre la ciudad y la montaña.',
+          paragraphs: [
+            'Desde el siglo XVI, la plata de Potosí atravesó océanos y financió imperios, mientras la ciudad crecía a la sombra de un cerro que se iba vaciando por dentro. Las bocaminas, los ingenios y las casas de la Villa Imperial conservan las huellas de aquel tiempo de esplendor y de trabajo forzado.',
+            'Hoy el cerro sigue activo. Las cooperativas mineras mantienen galerías, carros y horarios propios, y los mineros bajan cada día con linternas, dinamita y una disciplina que se transmite de generación en generación. El cerro no es un monumento: es un lugar de trabajo.',
+            'En las calles de Potosí, la memoria se disputa y se reescribe. Los museos, los archivos y las voces de las familias mineras narran una historia que incluye la riqueza, pero también el costo humano y la dignidad de quienes sostuvieron la economía colonial y la republicana.',
+            'Al atardecer, cuando la luz tiñe de naranja la ladera, el Cerro Rico parece intacto. Esa ilusión óptica resume la paradoja de Potosí: una montaña que se agota y, al mismo tiempo, se niega a dejar de hablar.'
+          ],
+          pull: 'Potosí no vivió de la plata: aprendió a vivir junto a su memoria.'
+        },
+        'titicaca-agua': {
+          cat: 'Territorio · La Paz',
+          kicker: 'Paisajes sagrados',
+          title: 'Donde el agua guarda los nombres',
+          author: 'Redacción Altiplano',
+          time: '7 min de lectura',
+          place: 'Lago Titicaca, La Paz',
+          image: IMG.isla,
+          alt: 'Isla del Sol en el Lago Titicaca',
+          credit: 'Fotografía · Wikimedia Commons',
+          lead: 'El Lago Titicaca es el espejo de agua navegable más alto del mundo. En sus orillas, cada quebrada, cada isla y cada viento lleva un nombre que se pronuncia en aymara y en quechua.',
+          paragraphs: [
+            'La Isla del Sol, al norte de la cuenca, reúne terrazas agrícolas, restos arqueológicos y caminos de piedra que recorren el lago con la lentitud de quienes todavía siembran papa y quinua en sus laderas. No hay automóviles: se camina, se sube y se escucha el batir del agua contra los embarcaderos.',
+            'Las comunidades de la orilla conservan técnicas de pesca, tejido y navegación que han sobrevivido a los cambios de frontera y de clima. Las balsas de totora, los sombreros de palma y los colores de las prendas forman un vocabulario visual reconocible en todo el altiplano.',
+            'El lago también es un sistema vivo: regula el clima de la región, alimenta humedales y sostiene especies que dependen de su equilibrio. Las variaciones de nivel y la presión sobre sus costas son hoy parte central de las conversaciones locales.',
+            'Sentarse frente al Titicaca al amanecer permite comprender por qué la tradición lo llama origen. La luz llega primero a los nevados y después baja al agua, como si el paisaje repitiera cada mañana una antigua genealogía.'
+          ],
+          pull: 'Nombrar el lago es recordar que el territorio tiene lengua propia.'
+        },
+        'sucre-luz': {
+          cat: 'Arquitectura · Chuquisaca',
+          kicker: 'Ciudades de Bolivia',
+          title: 'Sucre, la luz de los patios',
+          author: 'Redacción Altiplano',
+          time: '5 min de lectura',
+          place: 'Sucre, Chuquisaca',
+          image: IMG.sucre,
+          alt: 'Vista de la ciudad de Sucre',
+          credit: 'Fotografía · Wikimedia Commons',
+          lead: 'Blanca, baja y ordenada en damero, Sucre organiza la sombra alrededor de sus patios. Su arquitectura es una lección sobre cómo habitar un clima sin renunciar a la belleza.',
+          paragraphs: [
+            'Fundada en 1538 como Charcas y hoy capital constitucional del país, Sucre conserva un conjunto urbano de casas coloniales con portales de piedra, rejas de hierro y patios interiores donde la vida doméstica se desarrolla al aire libre.',
+            'El trazado en cuadrícula y la altura de los muros responden al sol de los valles: las galerías protegen del mediodía y dejan entrar la brisa de la tarde. No se trata solo de estilo, sino de una inteligencia climática acumulada durante siglos.',
+            'En sus plazas y bibliotecas se conserva la memoria de la independencia y de la vida intelectual de la región. La Casa de la Libertad, los patios de la Universidad Mayor de San Francisco Xavier y los talleres de artesanía conviven con una juventud que reinterpreta el centro histórico.',
+            'Recorrer Sucre a pie es descubrir que su encanto no está en un monumento aislado, sino en la repetición serena de umbrales, balcones y fuentes que invitan a bajar el paso.'
+          ],
+          pull: 'En Sucre, el patio no es un adorno: es el corazón de la casa.'
+        },
+        'teleferico': {
+          cat: 'Arquitectura · La Paz / El Alto',
+          kicker: 'Urbanismo contemporáneo',
+          title: 'El cielo como avenida',
+          author: 'Redacción Altiplano',
+          time: '6 min de lectura',
+          place: 'La Paz y El Alto',
+          image: IMG.teleferico,
+          alt: 'Cabinas de Mi Teleférico en La Paz',
+          credit: 'Fotografía · Wikimedia Commons',
+          lead: 'Lo que comenzó como una respuesta al desnivel se convirtió en una nueva forma de mirar la ciudad: Mi Teleférico unió La Paz y El Alto por encima de los barrancos y cambió la geografía cotidiana de millones de personas.',
+          paragraphs: [
+            'Antes de las cabinas, cruzar entre la capital administrativa y El Alto implicaba descender y volver a subir por calles estrechas, con minutos o horas dependiendo del tráfico. El sistema de transporte por cable acortó distancias y abrió una ruta aérea que atraviesa barrios, ríos secos y azoteas.',
+            'Las estaciones, con sus pasarelas y colores, se integraron al paisaje urbano como una arquitectura pública de uso masivo. Durante el trayecto, el pasajero ve la ciudad desde una altura que antes pertenecía solo a las fotografías: la trama de tejados, los mercados y el Illimani al fondo.',
+            'El teleférico también modificó la vida económica de las zonas conectadas: comerciantes, estudiantes y trabajadores acceden hoy a circuitos que antes quedaban separados por la topografía. Es infraestructura, pero también un gesto de integración urbana.',
+            'En un país donde la montaña manda, Mi Teleférico no pretendió dominar el relieve: lo tomó en serio y le respondió con una línea tendida en el aire.'
+          ],
+          pull: 'Cruzar la ciudad dejó de ser un descenso para volverse un sobrevuelo.'
+        },
+        'mesa-boliviana': {
+          cat: 'Gastronomía · Todo el país',
+          kicker: 'Cocina y territorio',
+          title: 'Un mapa en once ingredientes',
+          author: 'Redacción Altiplano',
+          time: '5 min de lectura',
+          place: 'Bolivia',
+          image: IMG.saltenas,
+          alt: 'Salteñas bolivianas',
+          credit: 'Fotografía · Wikimedia Commons',
+          lead: 'La salteña de mediodía, el api de la tarde, la sopa de maní de los domingos: la cocina boliviana reúne pisos ecológicos distintos en una misma mesa y los convierte en lenguaje compartido.',
+          paragraphs: [
+            'El altiplano aporta papa, quinua, chuño y charque; los valles, maíz, maní, durazno y locoto; el oriente, plátano, yuca, arroz y ají. Esa diversidad no llegó por casualidad: responde a un país que atraviesa tres grandes regiones naturales y ha aprendido a conservar lo que cada una ofrece.',
+            'Muchas preparaciones llevan el nombre de un lugar o de una hora. La salteña se asocia al mediodía y al paseo; el api, al frío de la tarde paceña; la sopa de maní, a la cocina cochala y a la hospitalidad. Comer es también participar en un calendario social.',
+            'La llajwa merece un capítulo aparte: pocos condimentos logran reunir a tantas mesas. El locoto y el tomate, molidos al momento, acompañan desde empanadas hasta platos de arroz y hacen de cada comida una conversación sobre el nivel de ají que cada persona tolera.',
+            'En los últimos años, cocineras y cocineros bolivianos han revisitado estos ingredientes con técnicas contemporáneas sin perder el respeto por los sabores de casa. El resultado es una cocina que se reconoce a sí misma y que conversa con el mundo sin renunciar a su acento.'
+          ],
+          pull: 'Cada plato es un mapa de alturas servido en una sola fuente.'
+        },
+        'entrevista': {
+          cat: 'La conversación · La Paz',
+          kicker: 'Entrevista',
+          title: 'El tiempo de las piedras y de las palabras',
+          author: 'Conversación con María Elena Quispe',
+          time: '10 min de lectura',
+          place: 'La Paz, Bolivia',
+          image: IMG.lapazVista,
+          alt: 'Vista de la ciudad de La Paz',
+          credit: 'Fotografía · Wikimedia Commons',
+          lead: 'En una tarde de cielo bajo en La Paz, la guardiana de la memoria oral María Elena Quispe habla de los nombres del paisaje, de las lenguas que se transmiten en la cocina y de la paciencia como forma de conocimiento.',
+          paragraphs: [
+            '«Antes de aprender a leer un documento, uno aprende a leer el cielo —dice—. Cuando llegan las lluvias, cuando cambia el viento, cuando florece tal planta: todo eso tiene nombre y tiene fecha. Los abuelos no miraban un reloj, miraban el territorio.»',
+            'Sobre las lenguas, recuerda que en Bolivia conviven treinta y siete idiomas oficiales y que muchas palabras no se traducen sin pérdida: «Hay nombres para el agua según corra, según esté quieta o según la toque el sol. Si los cambias por una sola palabra, se apaga una parte del paisaje».',
+            'La conversación recorre la importancia de los tejidos y de las fiestas comunitarias como archivos vivos. «Un diseño no es solamente decoración —explica—: puede contar una historia de familia, de un camino, de una cosecha. Se lee con los dedos y con la memoria».',
+            'Al despedirse, vuelve a la idea del tiempo: «Nos han enseñado a apresurarnos, pero la montaña no tiene prisa y sigue aquí. Quizás lo que tenemos que aprender es a acompañar ese ritmo sin perder nuestra voz».'
+          ],
+          pull: 'En los Andes el tiempo no se mide solo en horas: se mide en cosechas, en lluvias y en la paciencia de las piedras que siguen en pie.'
+        }
+      };
+
+      const portadas = [
+        { id: 'la-paz-cielo', kicker: 'Portada · Crónica urbana', title: 'La ciudad que <em>aprendió a subir</em>', dek: 'Entre barrancos, cablecitos y azoteas, La Paz escribe su cotidianidad a 3.640 metros: una metrópoli que se negó a elegir entre la altura y el horizonte.', meta: '<span>La Paz</span><span>Por Redacción Altiplano</span><span>7 min de lectura</span>', credit: 'Fotografía · Vista del centro de La Paz' },
+        { id: 'salar-espejo', kicker: 'Portada · Territorio', title: 'El espejo <em>más grande</em> del planeta', dek: 'Diez mil quinientos ochenta y dos kilómetros cuadrados de sal donde el cielo se duplica y el silencio se vuelve una forma de paisaje.', meta: '<span>Uyuni, Potosí</span><span>Por Redacción Altiplano</span><span>8 min de lectura</span>', credit: 'Fotografía · Salar de Uyuni' },
+        { id: 'tiwanaku-tiempo', kicker: 'Portada · Historia', title: 'Piedras que <em>recuerdan</em>', dek: 'La Puerta del Sol y los monolitos de Tiwanaku siguen ordenando el tiempo andino mucho después de que el último bloque fuera tallado.', meta: '<span>Tiwanaku, La Paz</span><span>Por Redacción Altiplano</span><span>9 min de lectura</span>', credit: 'Fotografía · Puerta del Sol, Tiwanaku' }
+      ];
+
+      const galeria = [
+        { src: IMG.uyuni, place: 'Salar de Uyuni · Potosí', alt: 'Extensión blanca del Salar de Uyuni' },
+        { src: IMG.teleferico, place: 'Mi Teleférico · La Paz', alt: 'Cabinas de la Línea Roja de Mi Teleférico' },
+        { src: IMG.sucre, place: 'Sucre · Chuquisaca', alt: 'Arquitectura y paisaje urbano de Sucre' },
+        { src: IMG.cerro, place: 'Cerro Rico · Potosí', alt: 'Cerro Rico de Potosí' },
+        { src: IMG.isla, place: 'Isla del Sol · Lago Titicaca', alt: 'Isla del Sol en el Lago Titicaca' },
+        { src: IMG.tiwanaku, place: 'Tiwanaku · La Paz', alt: 'Puerta del Sol de Tiwanaku' }
+      ];
+
+      /* ==========================================================
+         Utilidades
+         ========================================================== */
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let toastTimer;
+      function showToast(msg) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-show'), 3000);
+      }
+
+      let lastFocused = null;
+      function syncScrollLock() {
+        const anyOpen = $('#reader').classList.contains('is-open') ||
+                        $('#searchOverlay').classList.contains('is-open') ||
+                        $('#lightbox').classList.contains('is-open') ||
+                        $('#mobileMenu').classList.contains('is-open');
+        document.body.classList.toggle('no-scroll', anyOpen);
+      }
+      function setAria(id, open) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('aria-hidden', String(!open));
+      }
+
+      /* Respaldo visual si alguna fotografía no carga */
+      $$('img[data-fallback]').forEach(img => {
+        img.addEventListener('error', () => {
+          const parent = img.parentElement;
+          if (parent) parent.classList.add('img-fallback');
+        });
+        if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+          const parent = img.parentElement;
+          if (parent) parent.classList.add('img-fallback');
+        }
+      });
+
+      /* ==========================================================
+         Reloj en hora de La Paz (America/La_Paz)
+         ========================================================== */
+      const clock = $('#lapazClock');
+      function updateClock() {
+        try {
+          clock.textContent = new Intl.DateTimeFormat('es-BO', {
+            timeZone: 'America/La_Paz', hour: '2-digit', minute: '2-digit', hour12: false
+          }).format(new Date());
+        } catch (e) {
+          clock.textContent = new Date().toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' });
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      /* ==========================================================
+         Barra de progreso, cabecera y navegación activa
+         ========================================================== */
+      const header = $('#siteHeader');
+      const progress = $('#progressBar');
+      const navLinks = $$('.nav a');
+      const sections = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
+
+      function onScroll() {
+        const y = window.scrollY;
+        header.classList.toggle('is-scrolled', y > 70);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+        let current = '';
+        sections.forEach(sec => {
+          if (sec.getBoundingClientRect().top <= 160) current = '#' + sec.id;
+        });
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === current));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      $('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' }));
+
+      /* ==========================================================
+         Menú móvil
+         ========================================================== */
+      const mobileMenu = $('#mobileMenu');
+      const menuToggle = $('#menuToggle');
+      function toggleMenu(open) {
+        mobileMenu.classList.toggle('is-open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        syncScrollLock();
+        if (open) $('#menuClose').focus();
+      }
+      menuToggle.addEventListener('click', () => toggleMenu(!mobileMenu.classList.contains('is-open')));
+      $('#menuClose').addEventListener('click', () => { toggleMenu(false); menuToggle.focus(); });
+      $$('.mobile-menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+      /* ==========================================================
+         Carrusel de portada
+         ========================================================== */
+      const slides = $$('.hero__slide');
+      const dots = $$('.hero__dot');
+      let slideIndex = 0;
+      let slideTimer = null;
+      const hero = $('#inicio');
+
+      function setSlide(idx) {
+        slideIndex = (idx + slides.length) % slides.length;
+        const data = portadas[slideIndex];
+        slides.forEach((s, i) => s.classList.toggle('is-active', i === slideIndex));
+        dots.forEach((d, i) => {
+          d.classList.toggle('is-active', i === slideIndex);
+          d.setAttribute('aria-selected', String(i === slideIndex));
+        });
+        $('#heroKicker').textContent = data.kicker;
+        $('#heroTitle').innerHTML = data.title;
+        $('#heroDek').textContent = data.dek;
+        $('#heroMeta').innerHTML = data.meta;
+        $('#heroNum').textContent = String(slideIndex + 1).padStart(2, '0');
+        $('#heroCredit').textContent = data.credit;
+        $('#heroRead').setAttribute('data-article', data.id);
+        $('#heroText').style.opacity = '0';
+        $('#heroText').style.transform = 'translateY(12px)';
+        requestAnimationFrame(() => {
+          $('#heroText').style.transition = 'opacity .5s, transform .5s cubic-bezier(.22,1,.36,1)';
+          $('#heroText').style.opacity = '1';
+          $('#heroText').style.transform = 'none';
+        });
+      }
+      function startCarousel() {
+        if (prefersReduced) return;
+        clearInterval(slideTimer);
+        slideTimer = setInterval(() => setSlide(slideIndex + 1), 7000);
+      }
+      function stopCarousel() { clearInterval(slideTimer); }
+
+      $('#heroPrev').addEventListener('click', () => { setSlide(slideIndex - 1); startCarousel(); });
+      $('#heroNext').addEventListener('click', () => { setSlide(slideIndex + 1); startCarousel(); });
+      dots.forEach(d => d.addEventListener('click', () => { setSlide(Number(d.dataset.dot)); startCarousel(); }));
+      hero.addEventListener('mouseenter', stopCarousel);
+      hero.addEventListener('mouseleave', startCarousel);
+      hero.addEventListener('focusin', stopCarousel);
+      hero.addEventListener('focusout', startCarousel);
+      let touchX = null;
+      hero.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+      hero.addEventListener('touchend', e => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) setSlide(slideIndex + (dx < 0 ? 1 : -1));
+        touchX = null;
+        startCarousel();
+      }, { passive: true });
+      startCarousel();
+
+      /* ==========================================================
+         Lector de artículos
+         ========================================================== */
+      const reader = $('#reader');
+      function openReader(id) {
+        const a = articulos[id];
+        if (!a) return;
+        lastFocused = document.activeElement;
+        $('#readerImg').src = a.image;
+        $('#readerImg').alt = a.alt;
+        $('#readerImg').parentElement.classList.remove('img-fallback');
+        $('#readerImg').onerror = () => $('#readerImg').parentElement.classList.add('img-fallback');
+        $('#readerCat').textContent = a.cat;
+        $('#readerTitle').textContent = a.title;
+        $('#readerMeta').innerHTML = '<span>' + a.place + '</span><span>' + a.author + '</span><span>' + a.time + '</span>';
+        const body = ['<p>' + a.lead + '</p>'];
+        a.paragraphs.forEach((p, i) => {
+          body.push('<p>' + p + '</p>');
+          if (i === 1 && a.pull) body.push('<blockquote class="reader__pull">' + a.pull + '</blockquote>');
+        });
+        $('#readerProse').innerHTML = body.join('');
+        $('#readerCredit').textContent = a.credit;
+        reader.classList.add('is-open');
+        reader.setAttribute('aria-hidden', 'false');
+        reader.scrollTop = 0;
+        syncScrollLock();
+        $('#readerClose').focus();
+      }
+      function closeReader() {
+        reader.classList.remove('is-open');
+        reader.setAttribute('aria-hidden', 'true');
+        syncScrollLock();
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+      $('#readerClose').addEventListener('click', closeReader);
+      reader.addEventListener('click', e => { if (e.target === reader) closeReader(); });
+      $('#readerShare').addEventListener('click', () => {
+        const url = location.href.split('#')[0] + '#lector-' + ($('#readerTitle').textContent.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/gi, '-').replace(/^-|-$/g, ''));
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Enlace copiado al portapapeles')).catch(() => showToast('No se pudo copiar el enlace'));
+        } else {
+          showToast('Enlace listo: ' + url);
+        }
+      });
+
+      /* Abrir artículos desde portada y tarjetas */
+      document.addEventListener('click', e => {
+        const trigger = e.target.closest('[data-article]');
+        if (trigger) {
+          e.preventDefault();
+          openReader(trigger.dataset.article);
+        }
+      });
+      $$('.story').forEach(card => {
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openReader(card.dataset.article);
+          }
+        });
+      });
+
+      /* ==========================================================
+         Filtro de historias
+         ========================================================== */
+      const filterBtns = $$('.filter-btn');
+      const stories = $$('.story');
+      filterBtns.forEach(btn => btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        filterBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+        let visible = 0;
+        stories.forEach(story => {
+          const show = f === 'todos' || story.dataset.category === f;
+          story.classList.toggle('is-hidden', !show);
+          if (show) visible++;
+        });
+        $('#filterCount').textContent = visible + (visible === 1 ? ' historia' : ' historias');
+      }));
+
+      /* ==========================================================
+         Acordeón gastronómico
+         ========================================================== */
+      $$('.dish__trigger').forEach(btn => btn.addEventListener('click', () => {
+        const dish = btn.parentElement;
+        const willOpen = !dish.classList.contains('is-open');
+        $$('.dish').forEach(d => {
+          d.classList.remove('is-open');
+          d.querySelector('.dish__trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          dish.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      }));
+
+      /* ==========================================================
+         Buscador del archivo
+         ========================================================== */
+      const searchOverlay = $('#searchOverlay');
+      const searchInput = $('#searchInput');
+      function normalize(str) {
+        return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      }
+      function renderSearch(query) {
+        const q = normalize(query.trim());
+        const entries = Object.entries(articulos).filter(([id, a]) => {
+          if (!q) return true;
+          return normalize(a.title + ' ' + a.cat + ' ' + a.place + ' ' + a.lead + ' ' + a.author).includes(q);
+        });
+        const box = $('#searchResults');
+        if (!entries.length) {
+          box.innerHTML = '<p class="search__empty">No encontramos historias para «' + query.replace(/</g, '&lt;') + '». Prueba con Uyuni, Potosí, lenguas o salteñas.</p>';
+          return;
+        }
+        box.innerHTML = entries.map(([id, a]) =>
+          '<button class="search__result" data-article="' + id + '"><strong>' + a.title + '</strong><span>' + a.cat + '</span></button>'
+        ).join('');
+      }
+      function openSearch() {
+        lastFocused = document.activeElement;
+        searchOverlay.classList.add('is-open');
+        searchOverlay.setAttribute('aria-hidden', 'false');
+        renderSearch('');
+        syncScrollLock();
+        setTimeout(() => searchInput.focus(), 60);
+      }
+      function closeSearch() {
+        searchOverlay.classList.remove('is-open');
+        searchOverlay.setAttribute('aria-hidden', 'true');
+        syncScrollLock();
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+      $('#searchToggle').addEventListener('click', openSearch);
+      $('#searchClose').addEventListener('click', closeSearch);
+      searchOverlay.addEventListener('click', e => { if (e.target === searchOverlay) closeSearch(); });
+      searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+
+      /* ==========================================================
+         Galería y lightbox
+         ========================================================== */
+      const lightbox = $('#lightbox');
+      let lbIndex = 0;
+      function renderLightbox() {
+        const item = galeria[lbIndex];
+        $('#lightboxImg').src = item.src;
+        $('#lightboxImg').alt = item.alt;
+        $('#lightboxCaption').textContent = item.place;
+        $('#lightboxCount').textContent = String(lbIndex + 1).padStart(2, '0') + ' / ' + String(galeria.length).padStart(2, '0');
+      }
+      function openLightbox(idx) {
+        lastFocused = document.activeElement;
+        lbIndex = (idx + galeria.length) % galeria.length;
+        renderLightbox();
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        syncScrollLock();
+        $('#lightboxClose').focus();
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        syncScrollLock();
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+      $$('.gallery__item').forEach(item => item.addEventListener('click', () => openLightbox(Number(item.dataset.index))));
+      $('#lightboxClose').addEventListener('click', closeLightbox);
+      $('#lightboxPrev').addEventListener('click', () => { lbIndex = (lbIndex - 1 + galeria.length) % galeria.length; renderLightbox(); });
+      $('#lightboxNext').addEventListener('click', () => { lbIndex = (lbIndex + 1) % galeria.length; renderLightbox(); });
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+      /* Atajos de teclado globales */
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (lightbox.classList.contains('is-open')) closeLightbox();
+          else if (searchOverlay.classList.contains('is-open')) closeSearch();
+          else if (reader.classList.contains('is-open')) closeReader();
+          else if (mobileMenu.classList.contains('is-open')) toggleMenu(false);
+        }
+        if (lightbox.classList.contains('is-open')) {
+          if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + galeria.length) % galeria.length; renderLightbox(); }
+          if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % galeria.length; renderLightbox(); }
+        }
+      });
+
+      /* ==========================================================
+         Revelado y contadores animados
+         ========================================================== */
+      if ('IntersectionObserver' in window && !prefersReduced) {
+        const revealObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .12, rootMargin: '0px 0px -30px 0px' });
+        $$('.reveal').forEach(el => revealObs.observe(el));
+
+        const countObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = Number(el.dataset.count);
+            const thousands = el.dataset.format === 'thousands';
+            const start = performance.now();
+            const dur = 1400;
+            function tick(now) {
+              const p = Math.min((now - start) / dur, 1);
+              const eased = 1 - Math.pow(1 - p, 3);
+              const val = Math.round(target * eased);
+              el.textContent = thousands ? val.toLocaleString('es-BO') : String(val);
+              if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+            obs.unobserve(el);
+          });
+        }, { threshold: .4 });
+        $$('[data-count]').forEach(el => countObs.observe(el));
+      } else {
+        $$('.reveal').forEach(el => el.classList.add('is-visible'));
+        $$('[data-count]').forEach(el => {
+          const val = Number(el.dataset.count);
+          el.textContent = el.dataset.format === 'thousands' ? val.toLocaleString('es-BO') : String(val);
+        });
+      }
+
+      /* ==========================================================
+         Suscripción (demostración local)
+         ========================================================== */
+      $('#newsletterForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = $('#subscriberName').value.trim();
+        const email = $('#subscriberEmail').value.trim();
+        const msg = $('#formMsg');
+        msg.classList.remove('is-success');
+        if (name.length < 2) { msg.textContent = 'Por favor, escribe tu nombre.'; $('#subscriberName').focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Revisa el formato de tu correo electrónico.'; $('#subscriberEmail').focus(); return; }
+        try {
+          const saved = JSON.parse(localStorage.getItem('altiplano_suscriptores') || '[]');
+          if (!saved.includes(email.toLowerCase())) {
+            saved.push(email.toLowerCase());
+            localStorage.setItem('altiplano_suscriptores', JSON.stringify(saved));
+          }
+        } catch (err) { /* almacenamiento no disponible */ }
+        msg.textContent = 'Gracias, ' + name + '. Te esperamos en la próxima edición de Cartas del Altiplano.';
+        msg.classList.add('is-success');
+        e.target.reset();
+        showToast('Suscripción registrada en este navegador');
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
+
